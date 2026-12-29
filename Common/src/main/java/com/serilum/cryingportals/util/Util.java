@@ -1,14 +1,20 @@
 package com.serilum.cryingportals.util;
 
+import com.serilum.cryingportals.data.Constants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CryingObsidianBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class Util {
-	public static boolean isNextToCryingObsidian(Level level, BlockPos blockPos) {
+	public static boolean isCryingPortalFrame(BlockState blockState) {
+		return blockState.getBlock() instanceof CryingObsidianBlock || blockState.is(Constants.PORTAL_FRAME);
+	}
+
+	public static boolean isNextToCryingPortalFrame(Level level, BlockPos blockPos) {
 		for (Direction direction : Direction.values()) {
-			if (level.getBlockState(blockPos.relative(direction)).getBlock() instanceof CryingObsidianBlock) {
+			if (isCryingPortalFrame(level.getBlockState(blockPos.relative(direction)))) {
 				return true;
 			}
 		}

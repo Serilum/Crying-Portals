@@ -1,7 +1,7 @@
 package com.serilum.cryingportals.mixin;
 
+import com.serilum.cryingportals.util.Util;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.block.CryingObsidianBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.PortalShape;
 import org.spongepowered.asm.mixin.Final;
@@ -21,7 +21,7 @@ public class PortalShapeMixin {
 	@Inject(method = "<clinit>", at = @At(value = "TAIL"))
 	private static void PortalShape(CallbackInfo ci) {
 		FRAME = (BlockState blockState) -> {
-			return blockState.is(BlockTags.NETHER_PORTAL_FRAME) || blockState.getBlock() instanceof CryingObsidianBlock;
+			return blockState.is(BlockTags.NETHER_PORTAL_FRAME) || Util.isCryingPortalFrame(blockState);
 		};
 	}
 }
