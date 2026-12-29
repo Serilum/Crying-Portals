@@ -1,8 +1,8 @@
 package com.serilum.cryingportals.mixin;
 
+import com.serilum.cryingportals.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.CryingObsidianBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.PortalShape;
@@ -22,7 +22,7 @@ public class PortalShapeMixin {
 	private static void PortalShape(CallbackInfo ci) {
 		BlockBehaviour.StatePredicate originalFrame = FRAME;
 		FRAME = (BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) -> {
-			return originalFrame.test(blockState, blockGetter, blockPos) || blockState.getBlock() instanceof CryingObsidianBlock;
+			return originalFrame.test(blockState, blockGetter, blockPos) || Util.isCryingPortalFrame(blockState);
 		};
 	}
 }

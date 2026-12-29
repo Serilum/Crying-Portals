@@ -29,7 +29,7 @@ public class BaseFireBlockMixin {
 			return;
 		}
 
-		if (!Util.isNextToCryingObsidian(level, blockPos)) {
+		if (!Util.isNextToCryingPortalFrame(level, blockPos)) {
 			return;
 		}
 
